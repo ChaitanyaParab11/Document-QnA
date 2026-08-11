@@ -8,27 +8,27 @@ from app.rag.prompt import PromptBuilder
 from app.llm.factory import LLMFactory
 from app.core.services import get_embedding_model, get_llm, get_loader, get_splitter
 
-loader = get_loader()
-splitter = get_splitter()
-embedding_model = get_embedding_model()
-llm = get_llm()
-
-VECTOR_DIR = Path("vector_store")
 prompt_builder = PromptBuilder()
 
 def index_document(file_path: Path):
+    loader = get_loader()
+    splitter = get_splitter()
+    embedding_model = get_embedding_model()
     pages = loader.load(file_path)
     chunks = splitter.split(pages)
     texts = [chunk["text"] for chunk in chunks]
     embeddings = embedding_model.embed(texts)
     store = VectorStore()    
+    VECTOR_DIR = Path("vector_store")
     store.add(embeddings, chunks)
     store.save(VECTOR_DIR)
 
     return {"chunks":len(chunks)}
 
 def answer_question(question: str):
+    llm = get_llm()
     store = VectorStore()
+    VECTOR_DIR = Path("vector_store")
     store.load(VECTOR_DIR)
     retriever = Retriever(store)
     contexts = retriever.retrieve(question)
