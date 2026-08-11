@@ -7,7 +7,7 @@ python-dotenv>=1.0.1
 pydantic>=2.8.2
 python-multipart>=0.0.9
 
-sentence-transformers>=3.2.1
+
 langchain-text-splitters>=0.3.0
 faiss-cpu>=1.8.0.post1
 numpy>=1.26.0
